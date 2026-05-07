@@ -1,0 +1,119 @@
+@import '../../tokens.less';
+@import '../cards/DashboardCardColors.less';
+
+.jobsTable {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 12px 1fr auto auto auto;
+    align-items: center;
+    gap: @space-3;
+    padding: 8px 12px;
+    background: @color-elevated;
+    border: 1px solid @color-border;
+    border-radius: @radius-chip;
+    transition: background @transition-fast;
+
+    &--inactive {
+      opacity: 0.6;
+    }
+
+    &:hover {
+      background: #252525;
+    }
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-color: rgba(251, 113, 133, 0.7);
+
+    &--active {
+      background-color: rgba(52, 211, 153, 0.8);
+    }
+  }
+
+  &__name {
+    font-weight: 600;
+    font-size: @text-sm;
+    color: @color-text;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  &__stats {
+    display: flex;
+    gap: @space-2;
+    flex-shrink: 0;
+  }
+
+  &__stat {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: @text-xs;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: @radius-chip;
+    border: 1px solid transparent;
+    white-space: nowrap;
+
+    &--blue {
+      background: @color-blue-bg;
+      border-color: @color-blue-border;
+      color: @color-blue-text;
+    }
+
+    &--orange {
+      background: @color-orange-bg;
+      border-color: @color-orange-border;
+      color: @color-orange-text;
+    }
+
+    &--purple {
+      background: @color-purple-bg;
+      border-color: @color-purple-border;
+      color: @color-purple-text;
+    }
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    &__row {
+      grid-template-columns: 12px 1fr auto auto;
+    }
+
+    &__stats {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__row {
+      grid-template-columns: 12px 1fr auto;
+    }
+
+    &__status {
+      display: none;
+    }
+  }
+}
